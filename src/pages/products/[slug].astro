@@ -24,7 +24,7 @@ const { product } = Astro.props;
         <AmazonButton url={product.amazonUrl} />
         <a class="btn btn-quiet" href={`/register?product=${product.code}`}>Register your warranty</a>
       </div>
-      <p><a href={`/install/${product.slug}`}>How to install it</a></p>
+      {product.install && <p><a href={`/install/${product.slug}`}>How to install it</a></p>}
       {
         product.details.length > 0 && (
           <dl class="details">

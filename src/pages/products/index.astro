@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { products } from '../../data/products';
+---
+
+<Base title="The pieces" description="Every Ecozenin piece, with where to buy it and how to register its warranty.">
+  <div class="wrap page">
+    <div class="page-head">
+      <h1>The pieces</h1>
+      <p class="lede">Small things for holding a cutting or a few stems. Each one sells on Amazon.</p>
+    </div>
+    <ul class="product-list">
+      {
+        products.map((product) => (
+          <li>
+            <a href={`/products/${product.slug}`}>
+              <div class="product-list-photo">
+                {product.image && (
+                  <Image src={product.image} alt="" widths={[420, 840]} sizes="(max-width: 44rem) 100vw, 26rem" />
+                )}
+              </div>
+              <h2>{product.name}</h2>
+            </a>
+            <p>{product.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

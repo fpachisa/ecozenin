@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 import registry from '../../functions/products.json';
 // Product photos live in products/<slug>/ at the project root.
 import butterflyPlanter from '../../products/butterfly-wall-planter/1.jpeg';
+import wiseOwls from '../../products/wise-owls/1.jpeg';
 
 interface ProductContent {
   summary: string;
@@ -16,7 +17,8 @@ interface ProductContent {
   imageAlt: string;
   details: { label: string; value: string }[];
   // Shown at /install/<slug>. With no steps the page says the guide is coming.
-  install: { intro: string; tools: string[]; steps: { title: string; body: string }[] };
+  // null for pieces that need no installing: no page, no link.
+  install: { intro: string; tools: string[]; steps: { title: string; body: string }[] } | null;
 }
 
 const content: Record<string, ProductContent> = {
@@ -31,6 +33,18 @@ const content: Record<string, ProductContent> = {
       'Three carved wooden butterflies mounted on a wall, each holding a glass tube with a plant cutting or flower.',
     details: [],
     install: { intro: '', tools: [], steps: [] },
+  },
+  'wise-owls': {
+    summary: 'Two owls on weathered blocks, each keeping watch over a glass tube for a cutting or a single stem.',
+    description: [
+      'Fill a tube with water, drop in a cutting, and watch the roots come in through the glass. They sit on a desk, a shelf or a windowsill, no tools needed. Sizes and materials go up here as soon as the Amazon listing is live.',
+    ],
+    amazonUrl: null,
+    image: wiseOwls,
+    imageAlt:
+      'Two owl figurines on weathered blocks on a wooden desk, each beside a glass tube holding a string-of-hearts cutting.',
+    details: [],
+    install: null,
   },
 };
 

@@ -4,11 +4,13 @@ import { site } from '../../data/site';
 import { products } from '../../data/products';
 
 export function getStaticPaths() {
-  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+  return products
+    .filter((product) => product.install)
+    .map((product) => ({ params: { slug: product.slug }, props: { product, install: product.install! } }));
 }
 
-const { product } = Astro.props;
-const { tools, steps } = product.install;
+const { product, install } = Astro.props;
+const { tools, steps } = install;
 ---
 
 <Base
@@ -20,7 +22,7 @@ const { tools, steps } = product.install;
       <h1>Install your {product.name}</h1>
       {
         steps.length > 0 ? (
-          <p class="lede">{product.install.intro}</p>
+          <p class="lede">{install.intro}</p>
         ) : (
           <p class="lede">The step-by-step guide is being finished and will appear on this page.</p>
         )

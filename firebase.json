@@ -20,6 +20,11 @@
         "type": 302
       },
       {
+        "source": "/r/wise-owls",
+        "destination": "/register?product=wise-owls&source=insert",
+        "type": 302
+      },
+      {
         "source": "/r{,/**}",
         "destination": "/register?source=insert",
         "type": 302

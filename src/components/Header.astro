@@ -1,6 +1,5 @@
 ---
 import { site } from '../data/site';
-import { products } from '../data/products';
 
 interface Props {
   onWall?: boolean;
@@ -10,7 +9,7 @@ const { onWall = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const links = [
-  { href: `/products/${products[0].slug}`, label: 'Shop' },
+  { href: '/products', label: 'Shop' },
   { href: '/register', label: 'Register' },
   { href: '/faq', label: 'FAQ' },
   { href: '/support', label: 'Support' },
