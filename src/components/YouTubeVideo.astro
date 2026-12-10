@@ -1,0 +1,48 @@
+---
+// A YouTube video that loads nothing from YouTube until the visitor presses
+// play: it shows a local copy of the thumbnail, then swaps in the
+// privacy-enhanced player. That keeps the site free of tracking cookies on
+// page load. Without JavaScript the poster links to the video on YouTube.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  id: string;
+  title: string;
+  poster: ImageMetadata;
+}
+
+const { id, title, poster } = Astro.props;
+---
+
+<div class="video" data-video-id={id} data-video-title={title}>
+  <a class="video-poster" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">
+    <Image src={poster} alt="" widths={[640, 1280]} sizes="(max-width: 44rem) 100vw, 38rem" />
+    <span class="video-play" aria-hidden="true">
+      <svg viewBox="0 0 68 48" width="68" height="48">
+        <rect width="68" height="48" rx="12" fill="currentColor"></rect>
+        <path d="M27 14v20l18-10z" fill="#fff"></path>
+      </svg>
+    </span>
+    <span class="visually-hidden">Play video: {title}</span>
+  </a>
+</div>
+<p class="video-note">The video plays from YouTube.</p>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.video')) {
+    const link = box.querySelector('a');
+    link?.addEventListener('click', (event) => {
+      event.preventDefault();
+      const { videoId, videoTitle } = box.dataset;
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+      frame.title = videoTitle ?? 'Video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.replaceChildren(frame);
+      frame.focus();
+    });
+  }
+</script>

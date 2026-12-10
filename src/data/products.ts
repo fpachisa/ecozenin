@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 import registry from '../../functions/products.json';
 // Product photos live in products/<slug>/ at the project root.
 import butterflyPlanter from '../../products/butterfly-wall-planter/1.jpeg';
+import butterflyVideoPoster from '../../products/butterfly-wall-planter/install-video.jpg';
 import wiseOwls from '../../products/wise-owls/1.jpeg';
 
 interface ProductContent {
@@ -16,9 +17,16 @@ interface ProductContent {
   image: ImageMetadata | null;
   imageAlt: string;
   details: { label: string; value: string }[];
-  // Shown at /install/<slug>. With no steps the page says the guide is coming.
-  // null for pieces that need no installing: no page, no link.
-  install: { intro: string; tools: string[]; steps: { title: string; body: string }[] } | null;
+  // Shown at /install/<slug>. With no steps and no video the page says the
+  // guide is coming. null for pieces that need no installing: no page, no link.
+  install: {
+    intro: string;
+    // A YouTube video. The poster is a local copy of its thumbnail, so nothing
+    // loads from YouTube until the visitor presses play.
+    video: { id: string; title: string; poster: ImageMetadata } | null;
+    tools: string[];
+    steps: { title: string; body: string }[];
+  } | null;
 }
 
 const content: Record<string, ProductContent> = {
@@ -32,7 +40,16 @@ const content: Record<string, ProductContent> = {
     imageAlt:
       'Three carved wooden butterflies mounted on a wall, each holding a glass tube with a plant cutting or flower.',
     details: [],
-    install: { intro: '', tools: [], steps: [] },
+    install: {
+      intro: 'Watch the set of three go up on the wall, then follow along with yours.',
+      video: {
+        id: 't1VlFp9QffQ',
+        title: 'How to install the Butterfly Wall Planter',
+        poster: butterflyVideoPoster,
+      },
+      tools: [],
+      steps: [],
+    },
   },
   'wise-owls': {
     summary: 'Two owls on weathered blocks, each keeping watch over a glass tube for a cutting or a single stem.',

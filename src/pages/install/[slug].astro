@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+import YouTubeVideo from '../../components/YouTubeVideo.astro';
 import { products } from '../../data/products';
 
 export function getStaticPaths() {
@@ -10,7 +11,7 @@ export function getStaticPaths() {
 }
 
 const { product, install } = Astro.props;
-const { tools, steps } = install;
+const { video, tools, steps } = install;
 ---
 
 <Base
@@ -21,7 +22,7 @@ const { tools, steps } = install;
     <div class="page-head">
       <h1>Install your {product.name}</h1>
       {
-        steps.length > 0 ? (
+        steps.length > 0 || video ? (
           <p class="lede">{install.intro}</p>
         ) : (
           <p class="lede">The step-by-step guide is being finished and will appear on this page.</p>
@@ -30,6 +31,8 @@ const { tools, steps } = install;
     </div>
 
     <div class="prose">
+      {video && <YouTubeVideo {...video} />}
+
       {
         tools.length > 0 && (
           <>
