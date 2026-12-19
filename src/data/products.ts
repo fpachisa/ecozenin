@@ -34,9 +34,9 @@ const content: Record<string, ProductContent> = {
   'wp-butterfly': {
     summary: 'Carved wooden butterflies that each hold a glass tube, for a fresh cutting or a few stems on the wall.',
     description: [
-      'Fill a tube with water, drop in a cutting or a flower, and the butterfly carries it. Sizes and materials go up here as soon as the Amazon listing is live.',
+      'Fill a tube with water, drop in a cutting or a flower, and the butterfly carries it.',
     ],
-    amazonUrl: null,
+    amazonUrl: 'https://www.amazon.com/dp/B0HQ6VVQJK',
     image: butterflyPlanter,
     imageAlt:
       'Three carved wooden butterflies mounted on a wall, each holding a glass tube with a plant cutting or flower.',
