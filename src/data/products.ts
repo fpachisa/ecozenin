@@ -7,6 +7,7 @@ import registry from '../../functions/products.json';
 import butterflyPlanter from '../../products/butterfly-wall-planter/1.jpeg';
 import butterflyVideoPoster from '../../products/butterfly-wall-planter/install-video.jpg';
 import wiseOwls from '../../products/wise-owls/1.jpeg';
+import marbleVase from '../../products/green-marble-bud-vase/1.jpeg';
 
 interface ProductContent {
   summary: string;
@@ -60,6 +61,18 @@ const content: Record<string, ProductContent> = {
     image: wiseOwls,
     imageAlt:
       'Two owl figurines on weathered blocks on a wooden desk, each beside a glass tube holding a string-of-hearts cutting.',
+    details: [],
+    install: null,
+  },
+  'marble-vase': {
+    summary: 'A tall green marble frame around a single glass tube, for one stem or a cutting.',
+    description: [
+      'Fill the tube with water and drop in a stem. The marble frame keeps it standing tall on a shelf, a sideboard or a desk, no tools needed. Sizes go up here as soon as the Amazon listing is live.',
+    ],
+    amazonUrl: null,
+    image: marbleVase,
+    imageAlt:
+      'A green marble bud vase on a wooden sideboard: an open rectangular frame holding a glass tube with a single white calla lily.',
     details: [],
     install: null,
   },

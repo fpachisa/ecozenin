@@ -25,6 +25,11 @@
         "type": 302
       },
       {
+        "source": "/r/marble-vase",
+        "destination": "/register?product=marble-vase&source=insert",
+        "type": 302
+      },
+      {
         "source": "/r{,/**}",
         "destination": "/register?source=insert",
         "type": 302

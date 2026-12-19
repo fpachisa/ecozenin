@@ -3,7 +3,8 @@
 # version 5, with the "Ecozenin" label from brand/qr/wp-butterfly.* in a
 # cleared block at modules x 13-31, y 20-24. Checks that the PNG decodes.
 #
-#   pip install segno pillow reportlab svglib zxing-cpp
+#   pip install segno pillow reportlab svglib
+#   pip install --only-binary :all: zxing-cpp   # its source build often fails
 #   python scripts/make_qr.py <code>
 #
 # Add the matching /r/<code> redirect to firebase.json.

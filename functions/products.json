@@ -10,5 +10,11 @@
     "slug": "wise-owls",
     "name": "The Wise Owls",
     "warrantyMonths": 12
+  },
+  {
+    "code": "marble-vase",
+    "slug": "green-marble-bud-vase",
+    "name": "Green Marble Bud Vase",
+    "warrantyMonths": 12
   }
 ]
