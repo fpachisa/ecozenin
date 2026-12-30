@@ -34,4 +34,10 @@ To make the code for a new product, run `python scripts/make_qr.py <code>` (depe
 
 The form posts to `/api/register`, which Hosting routes to the `registerWarranty` function. It validates the submission and saves it to the `warrantyRegistrations` collection in Firestore. Browsers have no direct access to Firestore.
 
-No emails are sent. Read registrations in the Firebase console under Firestore.
+Firestore is the main record. The `copyRegistrationToSheet` function then adds each registration to a private Google Sheet, which is the easier place to read them. The sheet's ID goes in `functions/.env.ecozenin-rfz` (see `functions/.env.example`), and the sheet must be shared with the functions' service account as an editor. The emulators have no sheet ID, so they never write to it.
+
+To delete a customer's data, delete it in both Firestore and the sheet. The database has delete protection and daily backups that are kept for four weeks.
+
+Cloud Monitoring emails the owner when a registration is saved, and when saving or copying one fails. It matches the log messages in `functions/index.js`, so keep those texts and the alert policies the same. Customers get no email.
+
+Test the functions with `npm --prefix functions test`.
